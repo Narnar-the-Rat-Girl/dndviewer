@@ -51,7 +51,7 @@ export default function Home({ params }: PageProps) {
  
   return (
       <main className="flex items-center justify-center">
-       <Suspense>
+       <Suspense fallback = {<p>loading..</p>}>
         <Spelllist params = {params}></Spelllist>
        </Suspense>
       </main>

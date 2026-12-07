@@ -13,7 +13,12 @@ async function Spellinfo({ params }: PageProps) {
     <main>
       
       <h1 className="mb-3">{spell.name}</h1>
+      <p>Casting Time: {spell.casting_time}</p>
+      <p>Range: {spell.range}</p>
+      <p>Components: {spell.components}</p>
+      <p>Duration: {spell.duration}</p>
       <p>{spell.description}</p>
+      <p>At higher levels. {spell.higher_level}</p>
     </main>
   );
 };
@@ -24,7 +29,7 @@ export default function spellspage  ({ params }: PageProps) {
   return (
     <main>
         <Card>
-      <Suspense>
+      <Suspense fallback = {<p>loading..</p>}>
         <Spellinfo params={params}></Spellinfo> 
       </Suspense>
         </Card>
