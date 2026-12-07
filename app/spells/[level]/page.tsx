@@ -44,17 +44,15 @@ const { level } = await params;
  );
 }
 
-export default function Home({ params }: PageProps) {
+export default async function Home({ params }: PageProps) {
+  const { level } = await params;
 
- 
-
- 
   return (
-      <main className="flex items-center justify-center">
-       <Suspense fallback = {<p>loading..</p>}>
-        <Spelllist params = {params}></Spelllist>
-       </Suspense>
-      </main>
+    <main className="flex flex-col items-center py-12 px-4">
+      <h1>{level === "0" ? "Cantrips" : `Level ${level} Spells`}</h1>
+      <Suspense fallback={<p>loading..</p>}>
+        <Spelllist params={params} />
+      </Suspense>
+    </main>
   );
-};
-
+}

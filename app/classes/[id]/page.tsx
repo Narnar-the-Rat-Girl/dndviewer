@@ -27,10 +27,13 @@ async function ClassLevelInfo({level, classname}: ClassLevelProps){
   const levels = await levelresponse.json();
     return (
     <main>
-            <h1>Level {levels.level}</h1>
-             <ul>
+        <h3>Level {levels.level}</h3>
+          <ul>
         {levels.features?.map((feature: any) => (
-          <li key={feature.index}><h1>{feature.name}</h1> <Classfeature feature = {feature.url}></Classfeature></li>
+          <li key={feature.index}>
+            <h3>{feature.name}</h3>
+          <Classfeature feature = {feature.url}></Classfeature>
+          </li>
         ))}
       </ul>
     </main>
@@ -49,26 +52,26 @@ async function ClassInfo({ params }: PageProps) {
 
 
   return (
-    <main>
+    <main className="p-12">
+      <div className="flex flex-col justify-center items-center">
+
             <h1>{clas.name}</h1>
-            <h1>Hit die</h1> 
-            <p> d{clas.hit_die}</p>
-            <h1>saving throws</h1>
-            <ul>
+            <h2>Hit die</h2> 
+            <p> D{clas.hit_die}</p>
+            <h2>Saving throws</h2>
+            <ul className="w-full max-w-2xl">
             {clas.saving_throws?.map((s: any) => (
           <li key={s.index}>{s.name}</li>
         ))}
       </ul>
-      <h1>Proficiencies</h1>
-      <ul>
+      <h2>Proficiencies</h2>
+      <ul className="w-full max-w-2xl">
             {clas.proficiencies?.map((s: any) => (
           <li key={s.index}>{s.name}</li>
         ))}
       </ul>
+      </div>
 
-
-
-        
       <ul>
         {levelslist.map((level: number) => (
           <li key={level}>
