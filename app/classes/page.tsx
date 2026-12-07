@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+const classes = [
+  "barbarian", "bard", "cleric", "druid", "fighter", "monk",
+  "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard",
+];
 
 export default function Classes() {
   
@@ -9,40 +13,14 @@ export default function Classes() {
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
         <p>Classes</p>
         <ul>
-            <li>
-                <Link href={`/classes/$Artificer`}>Artificer</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Barbarian`}>Barbarian</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Cleric`}>Cleric</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Fighter`}>Fighter</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Monk`}>Monk</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Paladin`}>Paladin</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Ranger`}>Ranger</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Rogue`}>Rogue</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Sorcerer`}>Sorcerer</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Warlock`}>Warlock</Link>
-            </li>
-            <li>
-                <Link href={`/classes/$Wizard`}>Wizard</Link>
-            </li>
-        </ul>
+        {classes.map((clas) => (
+          <li key={clas}>
+            <Link href={`/classes/${clas}`}>
+              {clas}
+            </Link>
+          </li>
+        ))}
+      </ul>
       </main>
     </div>
   );

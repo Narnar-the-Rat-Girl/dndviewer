@@ -1,8 +1,7 @@
-"use client";
+
 const BASE_URL = "https://www.dnd5eapi.co";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
 
 interface Spell {
   index: string;
@@ -20,7 +19,7 @@ interface Spell {
   attack_type: string;
 }
 interface PageProps {
-params: Promise<{ id: string; }>;
+params: Promise<{ level: string; }>;
 }
 export async function getAllSpells(level: string) {
 
@@ -29,26 +28,34 @@ export async function getAllSpells(level: string) {
     return spellIndexes.results
   
 }
+async function Spelllist({ params }: PageProps){
+const { level } = await params;
 
-export default function Home({ params }: PageProps) {
-const { level } = useParams<{ level: string }>();
-
- const [spells, setSpells] = useState<Spell[]>([]);
- 
-
-  useEffect(() => {
-    getAllSpells(level).then(setSpells).catch(console.error);
-  }, [level]);
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
-        <ul>
-        {spells.map((spell) => (
+ const spells = await getAllSpells(level);
+ return(
+  <ul>
+        {spells.map((spell: any) => (
           
           <li key={spell.index}> 
            <Link href={`/spells/${level}/${spell.index}`}>{spell.name}</Link> </li>
         ))}
       </ul>
+
+ );
+}
+
+export default function Home({ params }: PageProps) {
+
+ 
+
+ 
+  return (
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
+       <Suspense>
+        <Spelllist params = {params}></Spelllist>
+       </Suspense>
+        
       </main>
     </div>
   );
