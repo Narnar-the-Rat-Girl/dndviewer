@@ -1,4 +1,5 @@
 
+import Card from "@/components/Card";
 
 interface PageProps {
 params: Promise<{ id: string; }>;
@@ -10,8 +11,10 @@ const spellspage = async ({ params }: PageProps) => {
     const spell = await response.json();
     return (
     <main> 
-        <p className="p-6">{spell.name}</p>
+        <Card>
+        <h1 className="mb-3">{spell.name}</h1>
         <p>{spell.desc}</p>
+        </Card>
     </main>
     );
 };

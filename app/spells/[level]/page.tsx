@@ -39,18 +39,21 @@ const { level } = useParams<{ level: string }>();
   useEffect(() => {
     getAllSpells(level).then(setSpells).catch(console.error);
   }, [level]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
-        <ul>
+    <main className="flex flex-col items-center min-h-screen">
+      <h1>Level {level} Spells</h1>
+      <ul className="w-full max-w-2xl">
         {spells.map((spell) => (
-          
-          <li key={spell.index}> 
-           <Link href={`/spells/${level}/${spell.index}`}>{spell.name}</Link> </li>
+          <li key={spell.index}>
+            <Link href={`/spells/${level}/${spell.index}`}>
+              {spell.name}
+            </Link>
+          </li>
         ))}
       </ul>
-      </main>
-    </div>
-  );
+    </main>
+    );
+
 };
 
