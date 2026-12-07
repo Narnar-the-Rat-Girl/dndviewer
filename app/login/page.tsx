@@ -1,18 +1,16 @@
 "use client";
  
-import { useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginInput } from "@/lib/login";
-import { useRouter } from "next/navigation"; 
 import Link from "next/link";
 import Card  from "@/components/Card"
 
 
-const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-highlight focus:outline-none";
+const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 bg-slate-100 focus:border-highlight focus:outline-none";
 const errorClass = "text-sm text-red-500 mt-1";
  
-const LoginForm = () => {
+const LogIn = () => {
  
   const {
     register,
@@ -70,4 +68,4 @@ const LoginForm = () => {
   );
 };
  
-export default LoginForm;
+export default LogIn;
