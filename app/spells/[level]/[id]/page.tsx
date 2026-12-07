@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import Card from "@/components/Card";
+
 interface PageProps {
   params: Promise<{ id: string }>;
 }
@@ -10,7 +12,7 @@ async function Spellinfo({ params }: PageProps) {
   return (
     <main>
       
-      <p className="p-6">{spell.name}</p>
+      <h1 className="mb-3">{spell.name}</h1>
       <p>{spell.description}</p>
     </main>
   );
@@ -21,9 +23,11 @@ export default function spellspage  ({ params }: PageProps) {
 
   return (
     <main>
+        <Card>
       <Suspense>
         <Spellinfo params={params}></Spellinfo> 
       </Suspense>
+        </Card>
     
     </main>
   );

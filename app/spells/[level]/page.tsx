@@ -33,7 +33,7 @@ const { level } = await params;
 
  const spells = await getAllSpells(level);
  return(
-  <ul>
+  <ul className="w-full max-w-2xl">
         {spells.map((spell: any) => (
           
           <li key={spell.index}> 
@@ -50,14 +50,11 @@ export default function Home({ params }: PageProps) {
 
  
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
+      <main className="flex items-center justify-center">
        <Suspense>
         <Spelllist params = {params}></Spelllist>
        </Suspense>
-        
       </main>
-    </div>
   );
 };
 
