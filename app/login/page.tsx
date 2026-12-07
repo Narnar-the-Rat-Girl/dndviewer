@@ -31,7 +31,7 @@ const LogIn = () => {
   const onLogIn: SubmitHandler<LoginInput> = async (data) => {
     setServerError("");
     const { error } = await supabase.auth.signInWithPassword(data);
-
+    router.replace("/")
  
     if (error) {
       setServerError(error.message);
