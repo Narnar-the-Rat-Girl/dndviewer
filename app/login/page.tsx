@@ -1,8 +1,11 @@
 "use client";
  
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginInput } from "@/lib/login";
+import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import Card  from "@/components/Card"
 
@@ -11,7 +14,8 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 bg-slate
 const errorClass = "text-sm text-red-500 mt-1";
  
 const LogIn = () => {
- 
+  const [serverError, setServerError] = useState("");
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -25,7 +29,13 @@ const LogIn = () => {
   });
  
   const onLogIn: SubmitHandler<LoginInput> = async (data) => {
-
+    setServerError("");
+    const { error } = await supabase.auth.signInWithPassword(data);
+    router.replace("/")
+ 
+    if (error) {
+      setServerError(error.message);
+    }
   };
  
  
@@ -49,7 +59,7 @@ const LogIn = () => {
         {errors.password && <p className={errorClass}>{errors.password.message}</p>}
       </div>
  
-      {errors.root && <p className={errorClass}>{errors.root.message}</p>}
+      <p className={errorClass}>{serverError}</p>
  
       <div className="flex flex-col">
         <button
