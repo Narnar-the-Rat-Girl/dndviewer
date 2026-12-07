@@ -8,7 +8,7 @@ interface Spell {
   index: string;
   name: string;
   level: number
-  desc: string[];
+  description: string[];
   higher_level: string[];
   range: string;
   components: string[];
@@ -24,7 +24,7 @@ params: Promise<{ id: string; }>;
 }
 export async function getAllSpells(level: string) {
 
-    const response = await fetch(BASE_URL + "/api/2014/spells?level="+level)
+    const response = await fetch(BASE_URL + "/api/2024/spells?level="+level)
     const spellIndexes = await response.json();
     return spellIndexes.results
   
