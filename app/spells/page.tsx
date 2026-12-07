@@ -1,13 +1,8 @@
 "use client";
-
+const BASE_URL = "https://www.dnd5eapi.co";
 import Link from "next/link";
-// https://docs.dnd5eapi.co
-import { getAllSpells } from "./../api";
 import { useEffect, useState } from "react";
-// const BASE_URL = "https://www.dnd5eapi.co";
-// export async function getAllSpells() {
-//   return fetch(BASE_URL + "/api/2014/spells").then((response) => response.json());
-// }
+
 interface Spell {
   index: string;
   name: string;
@@ -23,13 +18,20 @@ interface Spell {
   casting_time: string;
   attack_type: string;
 }
-interface ListResponse {
-results: Spell[];
+
+export async function getAllSpells() {
+
+    const response = await fetch(BASE_URL + "/api/2014/spells?level=1")
+    const spellIndexes = await response.json();
+  return Promise.all(
+    spellIndexes.results.map((index: any) =>
+      fetch(BASE_URL + index.url).then((response) => response.json())
+    )
+  );
 }
 
 export default function Home() {
-  // const response = await fetch(BASE_URL);
-  // const data: { results: Spell[] } = await response.json();
+
  const [spells, setSpells] = useState<Spell[]>([]);
 
   useEffect(() => {
