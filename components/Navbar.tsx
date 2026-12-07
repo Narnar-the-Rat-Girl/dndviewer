@@ -1,6 +1,17 @@
+'use client'
 import Link from 'next/link'
+import { useContext } from 'react';
+import { AuthContext } from './AuthProvider';
+
 
 const Navbar = () => {
+  const { session, loading } = useContext(AuthContext);
+
+  // hide nav when not loged in
+  if (loading || !session) {
+    return null;
+  }
+
   return (
     <header className="bg-white border-b border-slate-200">
       <div className="max-w-5xl mx-auto py-4 flex items-center justify-between">

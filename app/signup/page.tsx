@@ -1,8 +1,11 @@
 "use client";
- 
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, SignupInput } from "@/lib/signup";
+import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import Card  from "@/components/Card"
 
@@ -11,21 +14,32 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 bg-slate
 const errorClass = "text-sm text-red-500 mt-1";
  
 const SignUp = () => {
- 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<SignupInput>({
-    resolver: zodResolver(signupSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-  });
- 
-  const onLogIn: SubmitHandler<SignupInput> = async (data) => {
+    const [serverError, setServerError] = useState("");
+    const router = useRouter();
 
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        } = useForm<SignupInput>({
+        resolver: zodResolver(signupSchema),
+        defaultValues: {
+            email: "",
+            password: "",
+        },
+    });
+ 
+  const onSignUp: SubmitHandler<SignupInput> = async (data) => {
+    const { confirmPassword, ...payload } = data; // strip out confirm password before sending data
+
+    setServerError("");
+    const { error } = await supabase.auth.signUp(payload);
+    router.push("/login")
+
+ 
+    if (error) {
+      setServerError(error.message);
+    }
   };
  
  
@@ -35,7 +49,7 @@ const SignUp = () => {
     <h1 className="text-center mb-3">Sign Up</h1>
     <form
     className="flex flex-col gap-5"
-      onSubmit={handleSubmit(onLogIn)}
+      onSubmit={handleSubmit(onSignUp)}
     >
       <div>
         <label>Email</label>
@@ -55,7 +69,7 @@ const SignUp = () => {
         {errors.confirmPassword && <p className={errorClass}>{errors.confirmPassword.message}</p>}
       </div>
  
-      {errors.root && <p className={errorClass}>{errors.root.message}</p>}
+    <p className={errorClass}>{serverError}</p>
  
       <div className="flex flex-col">
         <button
