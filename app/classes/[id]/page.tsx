@@ -83,7 +83,7 @@ async function ClassInfo({ params }: PageProps) {
 export default function classpage  ({ params }: PageProps) {
   return (
     <main>
-      <Suspense fallback = {<p>loading..</p>}>
+      <Suspense fallback = {<p>Loading...</p>}>
         <ClassInfo params={params}></ClassInfo> 
       </Suspense>
     

@@ -42,7 +42,7 @@ const LogIn = () => {
   return (
     <main className="flex justify-center items-center h-full">
     <Card className="lg:w-1/4">
-    <h1 className="text-center mb-3">Log in</h1>
+    <h1 className="text-center mb-3">Log In</h1>
     <form
     className="flex flex-col gap-5"
       onSubmit={handleSubmit(onLogIn)}
@@ -66,13 +66,13 @@ const LogIn = () => {
         className="bg-blue-500 p-2 rounded shadow text-white hover:bg-blue-600"
           type="submit"
           >
-          Log in
+          Log In
         </button>
       </div>
     </form>
     <Link
     className="block text-center mt-3 text-blue-500 hover:underline"
-     href={"./signup"}>Sign up</Link>
+     href={"./signup"}>Sign Up</Link>
     </Card>
     </main>
   );

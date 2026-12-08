@@ -32,7 +32,7 @@ const Navbar = () => {
         onClick={handleLogOut}
         className="text-sm font-semibold text-blue-500 border border-blue-500 px-3 py 1 rounded-full cursor-pointer hover:bg-blue-500 hover:text-white"
         >
-          Log out
+          Log Out
         </button>
         </div>
       </div>

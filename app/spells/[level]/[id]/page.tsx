@@ -39,7 +39,7 @@ async function Spellinfo({ params }: PageProps) {
 
         {spell.higher_level?.length > 0 && (
         <div className={labelDivClass}>
-          <h3>At higher levels: </h3>
+          <h3>At Higher Levels: </h3>
           <p>{spell.higher_level}</p>
         </div>
         )}
@@ -59,7 +59,7 @@ export default function spellspage  ({ params }: PageProps) {
   return (
     <main>
         <Card>
-      <Suspense fallback = {<p>loading..</p>}>
+      <Suspense fallback = {<p>Loading..</p>}>
         <Spellinfo params={params}></Spellinfo> 
       </Suspense>
         </Card>

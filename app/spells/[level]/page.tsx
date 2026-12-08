@@ -49,7 +49,7 @@ export default async function Home({ params }: PageProps) {
   return (
   <main className="flex flex-col items-center py-12 px-4">
     <h1>{level === "0" ? "Cantrips" : `Level ${level} Spells`}</h1>
-    <Suspense fallback={<p>Loading..</p>}>
+    <Suspense fallback={<p>Loading...</p>}>
     <Spelllist params={params} />
     </Suspense>
   </main>

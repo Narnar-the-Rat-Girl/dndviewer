@@ -15,7 +15,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   // When loading or checking role
   if (loading || !isAdmin) {
-    return <p>loading...</p>;
+    return <p>Loading...</p>;
   }
 
   // Render page if authorized

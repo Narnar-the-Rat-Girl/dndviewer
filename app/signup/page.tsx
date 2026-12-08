@@ -80,7 +80,7 @@ const SignUp = () => {
     </form>
     <Link
     className="block text-center mt-3 text-blue-500 hover:underline"
-     href={"./login"}>Sign in</Link>
+     href={"./login"}>Sign In</Link>
     </Card>
     </main>
   );

@@ -60,7 +60,7 @@ export default function SpellBook() {
           <div className="flex gap-3">
             <Link className="text-blue-500 hover:text-blue-600"
             href={`/spells/${spell.spell_level}/${spell.spell_index}`}>
-            open spell
+            Open Spell
             </Link>
             <DeleteSpell id={spell.id}></DeleteSpell>
           </div>
