@@ -1,3 +1,7 @@
+//Made by Camille
+// finished 2026-12-07
+//Auth provider gate keeps non-loged in users from accessing non public pages
+
 "use client";
  
 import { createContext, useEffect, useState } from "react";

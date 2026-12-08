@@ -1,3 +1,7 @@
+// Sign up page created by Camille
+// finished 2026-12-07
+// Page used for signing up users
+
 "use client";
 
 import { useState } from "react";
@@ -26,10 +30,10 @@ const SignUp = () => {
         defaultValues: {
             email: "",
             password: "",
-            confirmPassword: "",
         },
     });
  
+    // signs up user through supabase, redirects user to login once sign up is sucessful, set sever error if uncessesful
   const onSignUp: SubmitHandler<SignupInput> = async (data) => {
     const { confirmPassword, ...payload } = data; // strip out confirm password before sending data
 
@@ -42,6 +46,7 @@ const SignUp = () => {
     }
   };
  
+  // sign up form
   return (
     <main className="flex justify-center items-center h-full">
     <Card className="lg:w-1/4">

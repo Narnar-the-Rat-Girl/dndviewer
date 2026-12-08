@@ -1,3 +1,7 @@
+// Login page Created by Camille
+// finished 2026-12-07
+// Screen used for login in
+
 "use client";
  
 import { useState } from "react";
@@ -28,6 +32,7 @@ const LogIn = () => {
     },
   });
  
+  // logs in user and redirects to home page, sets error if log in unsucessful
   const onLogIn: SubmitHandler<LoginInput> = async (data) => {
     setServerError("");
     const { error } = await supabase.auth.signInWithPassword(data);
@@ -38,7 +43,7 @@ const LogIn = () => {
     }
   };
  
- 
+ // login form
   return (
     <main className="flex justify-center items-center h-full">
     <Card className="lg:w-1/4">

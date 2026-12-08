@@ -1,3 +1,7 @@
+// Create by Camille
+// finished 2026-12-07
+// Admin Gaurd used on pages with restricted admin access, kicks out non-admin users that try to access them
+
 import { useContext, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AuthContext } from "./AuthProvider";
