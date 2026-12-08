@@ -34,4 +34,6 @@
 ## deployed link
 
 [dndviewer-git-master-dndviewer.vercel.app ](https://dndviewer-git-master-dndviewer.vercel.app)
+https://dndviewer.vercel.app 
+
 note: dosent deploye unless ashley has last commit do to using free plan 
