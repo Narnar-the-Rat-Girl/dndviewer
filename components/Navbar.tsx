@@ -23,6 +23,7 @@ const Navbar = () => {
         <Link href="/" className='font-bold hover:font-extrabold'>Home</Link>
         <div className="flex gap-2">
         <Link href="/spells" className='bg-purple-500 p-1 rounded text-white shadow hover:bg-purple-600'>Spells</Link>
+        <Link href="/spellbook" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Spell Book</Link>
         <Link href="/classes" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Classes</Link>
         <button
           onClick={handleLogOut}

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Card from "@/components/Card";
+import SaveSpell from "@/components/savespell";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -45,6 +46,7 @@ async function Spellinfo({ params }: PageProps) {
             <p>{spell.higher_level}</p>
         </div>
         )}
+        <SaveSpell spellIndex={spell.index} spellName={spell.name} spellLevel={spell.level}></SaveSpell>
     </main>
   );
 };
@@ -57,6 +59,7 @@ export default function spellspage  ({ params }: PageProps) {
         <Card>
       <Suspense fallback = {<p>loading..</p>}>
         <Spellinfo params={params}></Spellinfo> 
+        
       </Suspense>
         </Card>
     
