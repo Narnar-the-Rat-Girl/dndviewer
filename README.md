@@ -23,5 +23,10 @@
 
 
 ## Admin account
+- admin
 - email: camille.tsui@edu.sait.ca
 - password: 123456789
+
+## user account
+- email: ashleyhearn224 
+- password: 123apple
