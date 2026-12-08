@@ -26,7 +26,6 @@ export default function SpellBook() {
     return(
         <main>
             <button className="bg-red-500 p-2 border shadow text-white rounded hover:bg-red-600" onClick={Delete}>remove</button>
-
         </main>
         
 
@@ -51,7 +50,10 @@ export default function SpellBook() {
       <Suspense fallback={<p>Loading spells...</p>}>
         <ul className="w-full max-w-2xl">
       {spells?.map((spell) => (
-        <li  className="flex justify-between" key={spell.spell_name}>{spell.spell_name} 
+        <li  className="flex justify-between items-center" key={spell.spell_name}>
+          <p>
+            {spell.spell_name} 
+          </p>
           <div className="flex gap-3">
             <Link className="text-blue-500 hover:text-blue-600"
             href={`/spells/${spell.spell_level}/${spell.spell_index}`}>
