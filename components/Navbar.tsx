@@ -18,18 +18,19 @@ const Navbar = () => {
   }
 
   return (
-    <header className="bg-white border-b border-slate-200">
-      <div className="max-w-5xl mx-auto py-4 flex items-center justify-between">
-        <Link href="/" className='font-bold hover:font-extrabold'>Home</Link>
-
-        <div className="flex gap-2">
+  <header className="bg-white border-b border-slate-200">
+    <div className="max-w-5xl mx-auto py-4 flex items-center justify-between">
+      <Link href="/" className='font-bold hover:font-extrabold'>Home</Link>
+      
+      <div className="flex gap-2">
         {isAdmin && <Link href={"./users"} className='bg-red-500 p-1 px-3 rounded-full text-white shadow hover:bg-red-600'>Users</Link>}
         <Link href="/spells" className='bg-purple-500 p-1 rounded text-white shadow hover:bg-purple-600'>Spells</Link>
         <Link href="/spellbook" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Spell Book</Link>
         <Link href="/classes" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Classes</Link>
+        
         <button
-          onClick={handleLogOut}
-          className="text-sm font-semibold text-blue-500 border border-blue-500 px-3 py 1 rounded-full cursor-pointer hover:bg-blue-500 hover:text-white"
+        onClick={handleLogOut}
+        className="text-sm font-semibold text-blue-500 border border-blue-500 px-3 py 1 rounded-full cursor-pointer hover:bg-blue-500 hover:text-white"
         >
           Log out
         </button>

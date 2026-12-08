@@ -21,23 +21,16 @@ export default function SpellBook() {
 
     // console.log("SaveSpell rendered in browser");
     async function Delete() {
-        
-        const {error, data} = await supabase
-    .from("saved_spells").delete().eq("id", id)
-    setSpells((prevItems) => prevItems.filter((item) => item.id !== id));
+      const {error, data} = await supabase
+      .from("saved_spells").delete().eq("id", id)
+      setSpells((prevItems) => prevItems.filter((item) => item.id !== id));
    
     console.log({ data, error });
-
     }
-    
-
     return(
         <main>
             <button className="border-2" onClick={Delete}>remove</button>
-
         </main>
-        
-
     );
 }
     const [spells, setSpells] = useState<any[]>([]);
@@ -49,11 +42,7 @@ export default function SpellBook() {
         }
         setSpells(data ?? []);
     });
-
     }, []);
-
-
-
 
   return (
     <main>

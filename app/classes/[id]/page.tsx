@@ -41,15 +41,10 @@ async function ClassLevelInfo({level, classname}: ClassLevelProps){
 
 }
 
-
-
-
-
 async function ClassInfo({ params }: PageProps) {
   const { id } = await params;
   const response = await fetch(`https://www.dnd5eapi.co/api/2024/classes/${id}`);
   const clas = await response.json();
-
 
   return (
     <main className="p-12">
@@ -85,10 +80,7 @@ async function ClassInfo({ params }: PageProps) {
 };
 
 
-
-
 export default function classpage  ({ params }: PageProps) {
-
   return (
     <main>
       <Suspense fallback = {<p>loading..</p>}>

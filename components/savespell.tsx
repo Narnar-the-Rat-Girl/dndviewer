@@ -26,13 +26,12 @@ export default function SaveSpell({ spellIndex, spellName, spellLevel  }: SaveSp
     } else {
       Setsaved("saved");
     }
-
   }
 
   return (
     <main>
       <button className="border-2" onClick={save}>
-        save
+        Save
       </button>
       <p>{Issaved}</p>
     </main>

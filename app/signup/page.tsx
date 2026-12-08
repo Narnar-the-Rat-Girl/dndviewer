@@ -36,12 +36,10 @@ const SignUp = () => {
     const { error } = await supabase.auth.signUp(payload);
     router.push("/login")
 
- 
     if (error) {
       setServerError(error.message);
     }
   };
- 
  
   return (
     <main className="flex justify-center items-center h-full">

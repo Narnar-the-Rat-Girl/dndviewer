@@ -5,7 +5,7 @@ import { AuthContext } from "./AuthProvider";
 export default function AdminGuard({ children }: { children: React.ReactNode }) {
   const { isAdmin, loading } = useContext(AuthContext);
   const router = useRouter();
-
+  
   useEffect(() => {
     // redirect to home if not admin
     if (!loading && !isAdmin) { 

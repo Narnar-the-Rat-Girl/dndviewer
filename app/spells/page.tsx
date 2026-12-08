@@ -3,7 +3,6 @@ import Link from "next/link";
 
 const levels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-
 export default function spelllevelpicker() {
   return (
     <main className="flex flex-col justify-center items-center h-full">

@@ -70,8 +70,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }, [loading, session, pathname, router]);
 
     const isAdmin = role === "admin";
- 
- 
+    
     return <AuthContext value={{ session, role, loading, isAdmin }}>{children}</AuthContext>;
 };
  

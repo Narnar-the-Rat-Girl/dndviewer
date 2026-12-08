@@ -26,7 +26,7 @@ export default function Users() {
             setLoading(false);  
         };
         fetchUsers()
-    })
+    }, []);
 
     return (
         <AdminGuard>

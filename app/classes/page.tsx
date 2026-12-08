@@ -7,7 +7,6 @@ const classes = [
 
 export default function Classes() {
   
-
   return (
       <main className="flex flex-col justify-center items-center h-full">
         <h1>Classes</h1>
