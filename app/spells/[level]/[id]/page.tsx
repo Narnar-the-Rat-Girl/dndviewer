@@ -54,7 +54,7 @@ async function Spellinfo({ params }: PageProps) {
 };
 
 
-export default function SpellsPage  ({ params }: PageProps) {
+export default function spellspage  ({ params }: PageProps) {
 
   return (
     <main>
