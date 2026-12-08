@@ -1,3 +1,7 @@
+// made by ashley styling made by camille
+// finished 2026-12-07
+// maps out list of classes that link to the class info page 
+
 import Link from "next/link";
 
 const classes = [
