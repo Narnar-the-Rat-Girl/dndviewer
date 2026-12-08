@@ -25,7 +25,7 @@ const Navbar = () => {
       <div className="flex gap-2">
         {isAdmin && <Link href={"./users"} className='bg-red-500 p-1 px-3 rounded-full text-white shadow hover:bg-red-600'>Users</Link>}
         <Link href="/spells" className='bg-purple-500 p-1 rounded text-white shadow hover:bg-purple-600'>Spells</Link>
-        <Link href="/spellbook" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Spell Book</Link>
+        <Link href="/spellbook" className='bg-yellow-500 p-1 rounded text-white shadow hover:bg-yellow-600'>Spell Book</Link>
         <Link href="/classes" className='bg-green-500 p-1 rounded text-white shadow hover:bg-green-600'>Classes</Link>
         
         <button
