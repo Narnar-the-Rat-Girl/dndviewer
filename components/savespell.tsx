@@ -1,9 +1,7 @@
 "use client";
 import { supabase } from "@/lib/supabase";
-import { createClient } from "@supabase/supabase-js";
 import { useState } from "react";
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
 
 interface SaveSpellProps {
   spellIndex: string;
@@ -12,7 +10,7 @@ interface SaveSpellProps {
 }
 
 export default function SaveSpell({ spellIndex, spellName, spellLevel  }: SaveSpellProps) {
-  const [Issaved, Setsaved] = useState("");
+  const [saved, setSaved] = useState("");
 
   async function save() {
     const { error, data } = await supabase
@@ -20,11 +18,11 @@ export default function SaveSpell({ spellIndex, spellName, spellLevel  }: SaveSp
       .insert({ spell_index: spellIndex, spell_name: spellName, spell_level: spellLevel })
       .select();
     if (error?.code === "23505") {
-      Setsaved("already saved");
+      setSaved("Already Saved");
     } else if (error) {
-      Setsaved(error.message);
+      setSaved("Error!");
     } else {
-      Setsaved("saved");
+      setSaved("Saved");
     }
   }
 
@@ -33,8 +31,7 @@ export default function SaveSpell({ spellIndex, spellName, spellLevel  }: SaveSp
       <button className="bg-blue-500 hover-blue-600 text-white rounded shadow p-1" onClick={save}>
         Save
       </button>
-      <p>{Issaved}</p>
+      <p>{saved}</p>
       </div>
-
   );
 }
