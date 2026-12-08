@@ -12,7 +12,7 @@ const classes = [
 export default function Classes() {
   
   return (
-      <main className="flex flex-col justify-center items-center h-full">
+      <main className="flex flex-col items-center py-12 px-4">
         <h1>Classes</h1>
         <ul className="w-full max-w-2xl">
         {classes.map((clas) => (

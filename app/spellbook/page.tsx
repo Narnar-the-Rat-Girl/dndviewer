@@ -25,7 +25,7 @@ export default function SpellBook() {
 
     return (
       <main>
-        <button className="border-2" onClick={Delete}>
+        <button className="bg-red-500 p-2 border shadow text-white rounded hover:bg-red-600" onClick={Delete}>
           remove
         </button>
       </main>
@@ -57,7 +57,7 @@ export default function SpellBook() {
               key={spell.spell_name}
             >
               <p>{spell.spell_name}</p>
-              <div className="flex gap-3">
+              <div className="flex gap-3 items-center">
                 {/* links back to the spell page */}
                 <Link
                   className="text-blue-500 hover:text-blue-600"
@@ -71,7 +71,6 @@ export default function SpellBook() {
             </li>
           ))}
         </ul>
-        ;
       </Suspense>
     </main>
   );
