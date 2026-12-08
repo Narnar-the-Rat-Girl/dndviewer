@@ -1,5 +1,6 @@
 import { z } from "zod";
  
+//Sign Up Form 
 export const signupSchema = z.object({
   email: z.string().trim().min(8, "You must input your email").email({ error: "You must input a valid email" }),
   password: z.string().min(8, { error: "Your password must be 8 to 64 characters" }).max(64, { error: "Your password must be 8 to 64 characters" } ),

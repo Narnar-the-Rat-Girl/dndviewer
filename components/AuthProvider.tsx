@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
  
+
 const PUBLIC_PAGES = ["/login", "/signup"];
 
 type UserRole = "user" | "admin" | null;

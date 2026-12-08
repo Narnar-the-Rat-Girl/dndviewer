@@ -22,11 +22,9 @@ interface PageProps {
 params: Promise<{ level: string; }>;
 }
 export async function getAllSpells(level: string) {
-
     const response = await fetch(BASE_URL + "/api/2024/spells?level="+level)
     const spellIndexes = await response.json();
     return spellIndexes.results
-  
 }
 async function Spelllist({ params }: PageProps){
 const { level } = await params;

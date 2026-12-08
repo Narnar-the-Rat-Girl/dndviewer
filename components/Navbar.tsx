@@ -12,7 +12,7 @@ const Navbar = () => {
     await supabase.auth.signOut();
   };
 
-  // hide nav when not loged in
+  // hide nav when not logged in
   if (loading || !session) {
     return null;
   }
