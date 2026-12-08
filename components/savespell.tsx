@@ -30,11 +30,11 @@ export default function SaveSpell({ spellIndex, spellName, spellLevel  }: SaveSp
   }
 
   return (
-    <main>
-      <button className="border-2" onClick={save}>
-        save
+    <div className="flex flex-col justify-center items-center">
+      <button className="bg-blue-500 hover-blue-600 text-white rounded shadow p-1" onClick={save}>
+        Save
       </button>
       <p>{Issaved}</p>
-    </main>
+    </div>
   );
 }

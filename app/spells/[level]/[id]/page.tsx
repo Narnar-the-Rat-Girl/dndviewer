@@ -46,20 +46,24 @@ async function Spellinfo({ params }: PageProps) {
             <p>{spell.higher_level}</p>
         </div>
         )}
-        <SaveSpell spellIndex={spell.index} spellName={spell.name} spellLevel={spell.level}></SaveSpell>
+        <div className="flex w-full justify-center mt-4">
+        <SaveSpell 
+        spellIndex={spell.index} 
+        spellName={spell.name} 
+        spellLevel={spell.level}/>
+        </div>
     </main>
   );
 };
 
 
-export default function spellspage  ({ params }: PageProps) {
+export default function SpellsPage  ({ params }: PageProps) {
 
   return (
     <main>
         <Card>
       <Suspense fallback = {<p>loading..</p>}>
         <Spellinfo params={params}></Spellinfo> 
-        
       </Suspense>
         </Card>
     
