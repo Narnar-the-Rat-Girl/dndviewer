@@ -3,6 +3,9 @@
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginInput } from "@/lib/login";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@lib/supabase";
 import Link from "next/link";
 import Card  from "@/components/Card"
 
@@ -11,11 +14,14 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 bg-slate
 const errorClass = "text-sm text-red-500 mt-1";
  
 const LogIn = () => {
+  const router = useRouter();
+
  
   const {
     register,
     handleSubmit,
     formState: { errors },
+    setError,
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -25,6 +31,18 @@ const LogIn = () => {
   });
  
   const onLogIn: SubmitHandler<LoginInput> = async (data) => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: data.email,
+      password: data.password,
+    });
+
+    if (error) {
+      setError("root", { message: error.message });
+      return;
+    }
+
+    router.push("/");
+    router.refresh();
 
   };
  
