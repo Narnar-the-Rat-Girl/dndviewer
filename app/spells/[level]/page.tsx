@@ -1,6 +1,8 @@
 // page made by ashley hearn
 // styling by camille
 // finished 2026-12-07
+// this page displays a list of all spells of the given level, each spell is a link that opens the spell viewer page by sending the spell_index of the chosen spell
+
 const BASE_URL = "https://www.dnd5eapi.co";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -8,7 +10,7 @@ import { Suspense } from "react";
 interface PageProps {
   params: Promise<{ level: string }>;
 }
-// calls all spells of the passed level then it passes the results 
+// calls all spells of the passed level then it passes the results
 export async function getAllSpells(level: string) {
   const response = await fetch(BASE_URL + "/api/2024/spells?level=" + level);
   const spellIndexes = await response.json();
