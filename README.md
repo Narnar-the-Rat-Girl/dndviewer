@@ -23,5 +23,15 @@
 
 
 ## Admin account
+- admin
 - email: camille.tsui@edu.sait.ca
 - password: 123456789
+
+## user account
+- email: ashleyhearn224 
+- password: 123apple
+
+## deployed link
+
+[dndviewer-git-master-dndviewer.vercel.app ](https://dndviewer-git-master-dndviewer.vercel.app)
+note: dosent deploye unless ashley has last commit do to using free plan 
