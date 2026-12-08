@@ -1,5 +1,9 @@
+// Made by Camille
+// finished 2026-12-07
+// Page displays registerd users, this page can only be accesed by admins
+
 'use client'
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import AdminGuard from "@/components/AdminGuard";
 import { supabase } from "@/lib/supabase";
 
