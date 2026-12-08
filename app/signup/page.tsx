@@ -26,6 +26,7 @@ const SignUp = () => {
         defaultValues: {
             email: "",
             password: "",
+            confirmPassword: "",
         },
     });
  
